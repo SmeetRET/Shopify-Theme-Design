@@ -1,1 +1,25 @@
 @import "tailwindcss";
+@import "./base.css";
+@import "./component.css";
+
+/* Custom max-width responsive variants */
+@variant max-768 {
+  @media (max-width: 768px) {
+    @slot;
+  }
+}
+
+@variant max-1199 {
+  @media (max-width: 1199px) {
+    @slot;
+  }
+}
+
+/* Custom px-value utilities (e.g. text-70, rounded-10) */
+@utility text-* {
+  font-size: calc(--value(integer) * 1px);
+}
+
+@utility rounded-* {
+  border-radius: calc(--value(integer) * 1px);
+}

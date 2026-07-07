@@ -1,0 +1,256 @@
+{% style %}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+
+  @media screen and (max-width: 768px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+  }
+{% endstyle %}
+
+<div
+  class="section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient relative overflow-hidden{% if section.settings.extra_class != blank %} {{ section.settings.extra_class }}{% endif %}"
+  aria-labelledby="hero-heading-{{ section.id }}"
+>
+  {%- if section.settings.bg_waves != blank -%}
+    <div class="absolute bottom-0 left-0 w-full pointer-events-none z-0 select-none" aria-hidden="true">
+      {{
+        section.settings.bg_waves
+        | image_url: width: 1920
+        | image_tag:
+          loading: 'lazy',
+          widths: '768, 1200, 1440, 1920',
+          sizes: '100vw',
+          width: 1920,
+          height: 400,
+          class: 'w-full h-auto block',
+          alt: ''
+      }}
+    </div>
+  {%- endif -%}
+
+  {%- if section.settings.bg_pattern != blank -%}
+    <div
+      class="absolute right-0 top-0 h-full max-w-[50%] overflow-hidden pointer-events-none z-0 select-none max-768:hidden"
+      aria-hidden="true"
+    >
+      {{
+        section.settings.bg_pattern
+        | image_url: width: 960
+        | image_tag:
+          loading: 'lazy',
+          widths: '600, 960',
+          sizes: '50vw',
+          width: 960,
+          height: 900,
+          class: 'h-full w-auto block object-right',
+          alt: ''
+      }}
+    </div>
+  {%- endif -%}
+
+  <div class="container-fluid relative z-10">
+    <div class="flex items-center justify-between gap-40 max-1199:gap-20 max-768:flex-col max-768:gap-32 max-768:items-center">
+      <div class="flex flex-col gap-32 items-start max-w-145 max-1199:max-w-120 max-768:items-center max-768:max-w-full max-768:text-center">
+        {%- if section.settings.heading != blank -%}
+          <div class="ctm-title title-primary">
+            <h1 id="hero-heading-{{ section.id }}" class="text-70 max-1199:text-52 max-768:text-38">
+              {{ section.settings.heading | escape }}
+            </h1>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.subheading != blank -%}
+          <div class="content content-light-grey">
+            <p class="text-18 max-w-140 max-768:text-15 max-768:max-w-full">
+              {{ section.settings.subheading | escape }}
+            </p>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.button_label != blank -%}
+          <a
+            {% if section.settings.button_url != blank %}
+              href="{{ section.settings.button_url }}"
+            {% else %}
+              role="link" aria-disabled="true"
+            {% endif %}
+            class="btn btn-primary"
+          >
+            {{- section.settings.button_label | escape -}}
+          </a>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.image != blank -%}
+        <div class="shrink-0 relative z-10 max-768:w-full max-768:flex max-768:justify-center">
+          {{
+            section.settings.image
+            | image_url: width: 708
+            | image_tag:
+              loading: 'eager',
+              fetchpriority: 'high',
+              widths: '354, 500, 708',
+              sizes: '(max-width: 768px) 280px, 354px',
+              width: 354,
+              height: 400,
+              class: 'w-auto max-h-[540px] max-1199:max-h-[400px] object-contain max-768:max-h-[280px]',
+              alt: section.settings.image.alt
+            | default: section.settings.heading
+            | escape
+          }}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const hero = document.querySelector('.section-hero');
+    const sectionHeader = document.querySelector('.section-header');
+    if (!hero || !sectionHeader) return;
+
+    function updateHeaderState() {
+      const heroTop = hero.getBoundingClientRect().top;
+      // Switch to solid bar as soon as the hero section starts approaching the sticky header bottom
+      const isOverHero = heroTop > sectionHeader.offsetHeight;
+      sectionHeader.classList.toggle('header-over-hero', isOverHero);
+    }
+
+    updateHeaderState();
+    window.addEventListener('scroll', updateHeaderState, { passive: true });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Hero",
+  "tag": "section",
+  "class": "section-hero",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Essence of Luxury, Delivered to Your Doorstep."
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Experience premium, 100% authentic perfumes sourced from Dubai — now available across the UK."
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Explore luxury fragrances →"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Product / hero image",
+      "info": "Recommended minimum: 708 × 800 px"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_waves",
+      "label": "Background waves decoration"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_pattern",
+      "label": "Background arabesque pattern (right side)"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-2"
+    },
+    {
+      "type": "header",
+      "content": "Desktop padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 80
+    },
+    {
+      "type": "header",
+      "content": "Mobile padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Advanced"
+    },
+    {
+      "type": "text",
+      "id": "extra_class",
+      "label": "Extra CSS class(es)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,39 @@
+/* ---- Buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 47px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-family: var(--font-heading-family);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+.btn-primary {
+  background-color: #835e2c;
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: #835e2c;
+  border: 1px solid #835e2c;
+}
+
+.btn-white {
+  background-color: #ffffff;
+  color: #6c461a;
+}

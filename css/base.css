@@ -1,0 +1,220 @@
+/* ---- Typography wrappers ---- */
+.ctm-title h1,
+.ctm-title h2,
+.ctm-title h3,
+.ctm-title h4,
+.ctm-title h5,
+.ctm-title h6 {
+  font-family: var(--font-heading-family);
+  font-style: var(--font-heading-style);
+  font-weight: var(--font-heading-weight);
+  line-height: 1.15;
+}
+
+.title-black h1,
+.title-black h2,
+.title-black h3,
+.title-black h4,
+.title-black h5,
+.title-black h6 {
+  color: #000000;
+}
+
+.title-white h1,
+.title-white h2,
+.title-white h3,
+.title-white h4,
+.title-white h5,
+.title-white h6 {
+  color: #ffffff;
+}
+
+.title-primary h1,
+.title-primary h2,
+.title-primary h3,
+.title-primary h4,
+.title-primary h5,
+.title-primary h6 {
+  color: #6c461a;
+}
+
+/* ---- Content (body text) wrappers ---- */
+.content p,
+.content li,
+.content span {
+  font-family: var(--font-body-family);
+  font-style: var(--font-body-style);
+  line-height: 1.7;
+}
+
+.content-black p,
+.content-black li {
+  color: #000000;
+}
+.content-white p,
+.content-white li {
+  color: #ffffff;
+}
+.content-grey p,
+.content-grey li {
+  color: #434343;
+}
+.content-light-grey p,
+.content-light-grey li {
+  color: #8e8e8e;
+}
+
+/* ---- Container ---- */
+.container-fluid {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 160px;
+}
+
+@media (max-width: 1199px) {
+  .container-fluid {
+    padding-inline: 80px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container-fluid {
+    padding-inline: 20px;
+  }
+}
+
+/* ---- Homepage: floating nav card (over hero) / solid bar (scrolled) ---- */
+body:has(main[data-template="index"]) .section-header {
+  z-index: 20; /* above hero container-fluid z-10 */
+  background-color: #ffffff;
+  transition:
+    background-color 0.3s ease,
+    padding 0.3s ease;
+}
+
+body:has(main[data-template="index"]) .header-wrapper {
+  transition:
+    margin 0.3s ease,
+    border-radius 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Over hero: padding on section-header (avoids margin collapse) + frosted card */
+body:has(main[data-template="index"]) .section-header.header-over-hero {
+  background-color: #fdf9ea;
+  padding-block: 20px;
+}
+
+body:has(main[data-template="index"])
+  .section-header.header-over-hero
+  .header-wrapper {
+  background-color: rgba(255, 255, 255, 0.4);
+  border-radius: 10px;
+  box-shadow: 0 4px 29px rgba(0, 0, 0, 0.1);
+  margin-inline: 141px;
+}
+
+@media (max-width: 1199px) {
+  body:has(main[data-template="index"])
+    .section-header.header-over-hero
+    .header-wrapper {
+    margin-inline: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  body:has(main[data-template="index"])
+    .section-header.header-over-hero
+    .header-wrapper {
+    margin-inline: 16px;
+    border-radius: 6px;
+  }
+}
+
+/* ============================================================
+   Desktop header: nav font + icon circles  (≥ 990px)
+   ============================================================ */
+@media screen and (min-width: 990px) {
+  /* Nav items: heading font, SemiBold 24px, near-black */
+  .header__menu-item {
+    font-family: var(--font-heading-family);
+    font-weight: 600;
+    font-size: 2.4rem;
+    color: #1f1f1f;
+    padding-inline: 0;
+  }
+
+  .header__menu-item:hover {
+    color: #000000;
+  }
+
+  /* Active page link: solid underline */
+  .header__active-menu-item {
+    color: #000000;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1.5px;
+    text-decoration-color: #000000;
+  }
+
+  /* Gap between nav items ≈ 62px (Figma) */
+  .header__inline-menu .list-menu--inline {
+    gap: 6.2rem;
+  }
+
+  /* Icon buttons: 35px brown circles */
+  .header__icons {
+    gap: 12px;
+    align-items: center;
+    padding-right: 0;
+  }
+
+  .header__icon {
+    height: auto;
+    width: auto;
+  }
+
+  .header__icon--cart {
+    margin-right: 0;
+  }
+
+  /* Brown circle with white icon */
+  .header__icon .svg-wrapper {
+    width: 35px;
+    height: 35px;
+    background-color: #835e2c;
+    border-radius: 50%;
+    color: #ffffff;
+  }
+
+  .header__icon .icon,
+  .header__icon--cart .icon {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+
+  /* Cart badge: Figma Danger/600, repositioned to top-right of 35px circle */
+  .header__icon--cart .cart-count-bubble {
+    background-color: #db2e4c;
+    color: #ffffff;
+    width: 1.6rem;
+    height: 1.6rem;
+    left: auto;
+    bottom: auto;
+    right: -0.4rem;
+    top: -0.4rem;
+  }
+}
+
+/* ---- 990–1199px: tighten nav so items stay on one row ---- */
+@media screen and (min-width: 990px) and (max-width: 1199px) {
+  .header__menu-item {
+    font-size: 1.8rem; /* 18px — down from 24px */
+  }
+
+  .header__inline-menu .list-menu--inline {
+    gap: 2.4rem; /* 24px — down from 62px */
+  }
+}
